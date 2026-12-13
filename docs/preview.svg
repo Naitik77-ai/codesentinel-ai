@@ -1,36 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-label="CodeSentinel AI Preview">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3b0764"/>
-      <stop offset="55%" stop-color="#090d16"/>
-      <stop offset="100%" stop-color="#050811"/>
-    </linearGradient>
-  </defs>
-  <rect width="880" height="360" rx="16" fill="url(#bg)"/>
-  <rect x="20" y="20" width="840" height="320" rx="12" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="20" y="20" width="840" height="36" rx="12" fill="#111827"/>
-  <circle cx="42" cy="38" r="6" fill="#ef4444"/>
-  <circle cx="62" cy="38" r="6" fill="#f59e0b"/>
-  <circle cx="82" cy="38" r="6" fill="#22c55e"/>
-  <rect x="270" y="27" width="340" height="22" rx="6" fill="#090d16" stroke="#1f2937"/>
-  <text x="440" y="42" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#94a3b8">http://127.0.0.1:8020</text>
-  <text x="44" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">CodeSentinel AI</text>
-  <text x="44" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">Static Security, Secret-Leak &amp; Cyclomatic Complexity Analyzer</text>
-  <rect x="706" y="72" width="130" height="26" rx="13" fill="#8b5cf6" opacity="0.22"/>
-  <text x="771" y="89" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">Node.js 18+</text>
-  
-  <rect x="44" y="118" width="792" height="58" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="44" y="118" width="5" height="58" rx="2.5" fill="#34d399"/>
-  <text x="64" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#34d399" letter-spacing="0.8">HEALTH SCORE</text>
-  <text x="64" y="161" font-family="Consolas, monospace" font-size="13.5" fill="#e2e8f0">97 / 100  •  Files Scanned: 7  •  High: 0  Medium: 0  Low: 1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-label="CodeSentinel AI Security Audit Console">
+  <rect width="900" height="420" rx="14" fill="#0a0812"/>
+  <!-- Top Bar -->
+  <rect x="16" y="16" width="868" height="46" rx="10" fill="#141124" stroke="#2e244d"/>
+  <text x="36" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#f5f3ff">CodeSentinel AI</text>
+  <text x="172" y="44" font-family="Consolas, monospace" font-size="12" fill="#a78bfa">scan ./api-service</text>
+  <rect x="762" y="27" width="104" height="24" rx="6" fill="#7c3aed"/>
+  <text x="814" y="43" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Run Audit</text>
 
-  <rect x="44" y="190" width="792" height="58" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="44" y="190" width="5" height="58" rx="2.5" fill="#f43f5e"/>
-  <text x="64" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#f43f5e" letter-spacing="0.8">SECURITY RULES</text>
-  <text x="64" y="233" font-family="Consolas, monospace" font-size="13.5" fill="#e2e8f0">SEC-001 Secrets  •  SEC-002 eval()  •  SEC-003 SQLi  •  SEC-004 XSS</text>
+  <!-- Left Gauge & Summary Panel -->
+  <rect x="16" y="76" width="278" height="328" rx="12" fill="#120f1f" stroke="#2e244d"/>
+  <text x="155" y="106" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#a1a1aa" letter-spacing="0.8">REPO HEALTH SCORE</text>
+  <!-- Ring Gauge -->
+  <circle cx="155" cy="186" r="56" fill="none" stroke="#27272a" stroke-width="12"/>
+  <circle cx="155" cy="186" r="56" fill="none" stroke="#f59e0b" stroke-width="12" stroke-dasharray="285 352" stroke-linecap="round" transform="rotate(-90 155 186)"/>
+  <text x="155" y="191" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#fafafa">74</text>
+  <text x="155" y="210" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#a1a1aa">out of 100</text>
 
-  <rect x="44" y="262" width="792" height="58" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="44" y="262" width="5" height="58" rx="2.5" fill="#fbbf24"/>
-  <text x="64" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#fbbf24" letter-spacing="0.8">REMEDIATION</text>
-  <text x="64" y="305" font-family="Consolas, monospace" font-size="13.5" fill="#e2e8f0">Use parameterized queries and textContent instead of innerHTML</text>
+  <!-- Severity Pills -->
+  <rect x="34" y="268" width="242" height="34" rx="8" fill="#1f1218" stroke="#881337"/>
+  <circle cx="52" cy="285" r="5" fill="#f43f5e"/>
+  <text x="66" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#fda4af">High Severity (Secrets / SQLi)</text>
+  <text x="262" y="289" text-anchor="end" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#f43f5e">2</text>
+
+  <rect x="34" y="312" width="242" height="34" rx="8" fill="#1f1a10" stroke="#78350f"/>
+  <circle cx="52" cy="329" r="5" fill="#f59e0b"/>
+  <text x="66" y="333" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#fcd34d">Medium (DOM XSS Sinks)</text>
+  <text x="262" y="333" text-anchor="end" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#f59e0b">1</text>
+
+  <rect x="34" y="356" width="242" height="34" rx="8" fill="#0f1b24" stroke="#0c4a6e"/>
+  <circle cx="52" cy="373" r="5" fill="#38bdf8"/>
+  <text x="66" y="377" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#7dd3fc">Complexity Hotspots</text>
+  <text x="262" y="377" text-anchor="end" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#38bdf8">1</text>
+
+  <!-- Right Code Findings & Diff Fix -->
+  <rect x="308" y="76" width="576" height="328" rx="12" fill="#120f1f" stroke="#2e244d"/>
+  <text x="328" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#a1a1aa" letter-spacing="0.8">DETECTED VULNERABILITIES &amp; REMEDIATION</text>
+
+  <!-- Finding 1 -->
+  <rect x="328" y="120" width="536" height="128" rx="8" fill="#090710" stroke="#3f1d2e"/>
+  <rect x="340" y="132" width="66" height="20" rx="4" fill="#9f1239"/>
+  <text x="373" y="146" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">SEC-003</text>
+  <text x="418" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f4f5">SQL Injection via String Concatenation (auth.js:14)</text>
+  <rect x="340" y="162" width="512" height="26" rx="4" fill="#2a1215"/>
+  <text x="350" y="179" font-family="Consolas, monospace" font-size="12" fill="#fda4af">- db.query("SELECT * FROM users WHERE id = " + userId);</text>
+  <rect x="340" y="194" width="512" height="26" rx="4" fill="#0d261a"/>
+  <text x="350" y="211" font-family="Consolas, monospace" font-size="12" fill="#6ee7b7">+ db.query("SELECT * FROM users WHERE id = ?", [userId]);</text>
+  <text x="340" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Fix: Use parameterized queries instead of string interpolation.</text>
+
+  <!-- Finding 2 -->
+  <rect x="328" y="262" width="536" height="126" rx="8" fill="#090710" stroke="#3f1d2e"/>
+  <rect x="340" y="274" width="66" height="20" rx="4" fill="#9f1239"/>
+  <text x="373" y="288" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">SEC-001</text>
+  <text x="418" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#f4f4f5">Hardcoded API Secret Detected (config.js:3)</text>
+  <rect x="340" y="304" width="512" height="26" rx="4" fill="#2a1215"/>
+  <text x="350" y="321" font-family="Consolas, monospace" font-size="12" fill="#fda4af">- const apiKey = "sk_live_9876543210abcdef";</text>
+  <rect x="340" y="336" width="512" height="26" rx="4" fill="#0d261a"/>
+  <text x="350" y="353" font-family="Consolas, monospace" font-size="12" fill="#6ee7b7">+ const apiKey = process.env.API_KEY;</text>
+  <text x="340" y="378" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Fix: Move credentials into .env and load from environment variables.</text>
 </svg>
