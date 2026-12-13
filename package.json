@@ -1,0 +1,11 @@
+{
+  "name": "codesentinel-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static security, secret-leak, and complexity analyzer with Web Dashboard and CLI",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node src/cli.mjs serve"
+  },
+  "license": "MIT"
+}

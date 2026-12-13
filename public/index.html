@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeSentinel AI — Security &amp; Complexity Scanner</title>
+  <style>
+    :root { color-scheme: dark; --bg: #080c16; --card: #111827; --border: rgba(255,255,255,0.1); --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #2e1065, var(--bg) 55%); color: var(--text); min-height: 100vh; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 26px 18px; display: grid; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    textarea { width: 100%; background: #070a12; color: #e2e8f0; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    button { background: #7c3aed; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #6d28d9; }
+    .chip { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1; padding: 6px 11px; border-radius: 999px; font-size: 12px; }
+    .finding { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 4px solid #f43f5e; }
+    .finding.medium { border-left-color: #f59e0b; }
+    .finding.low { border-left-color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 style="margin:0 0 6px;">CodeSentinel AI</h1>
+      <p style="margin:0;color:var(--muted);">Audit JavaScript, TypeScript, or Python code for security leaks, injection sinks, and complexity hotspots.</p>
+    </div>
+    <div class="card">
+      <textarea id="code" rows="9"></textarea>
+      <div class="row">
+        <button id="scanBtn">Analyze Code</button>
+        <button id="sampleVulnBtn" type="button" class="chip">Load Vulnerable Sample</button>
+        <button id="sampleCleanBtn" type="button" class="chip">Load Clean Sample</button>
+      </div>
+    </div>
+    <div class="card" id="out" style="display:none;">
+      <h2 id="score" style="margin-top:0;"></h2>
+      <div id="findings"></div>
+    </div>
+  </div>
+  <script>
+    const vulnSample = [
+      'const apiKey = "sk_live_demo_1234567890abcdef";',
+      'function getUser(db, id) {',
+      '  return db.query("SELECT * FROM users WHERE id = " + id);',
+      '}'
+    ].join('\n');
+    const cleanSample = [
+      'export function sumPositive(nums) {',
+      '  return nums.filter((n) => n > 0).reduce((a, b) => a + b, 0);',
+      '}'
+    ].join('\n');
+
+    document.getElementById('code').value = vulnSample;
+    document.getElementById('sampleVulnBtn').onclick = () => {
+      document.getElementById('code').value = vulnSample;
+      analyzeCode();
+    };
+    document.getElementById('sampleCleanBtn').onclick = () => {
+      document.getElementById('code').value = cleanSample;
+      analyzeCode();
+    };
+
+    async function analyzeCode() {
+      const code = document.getElementById('code').value;
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, filename: 'paste.js' })
+      });
+      const data = await res.json();
+      document.getElementById('out').style.display = 'block';
+      document.getElementById('score').textContent =
+        `Health Score: ${data.healthScore}/100 (High: ${data.summary.high}, Medium: ${data.summary.medium}, Low: ${data.summary.low})`;
+
+      const list = document.getElementById('findings');
+      list.replaceChildren();
+      if (!data.findings.length) {
+        const ok = document.createElement('p');
+        ok.style.color = '#34d399';
+        ok.textContent = 'No security or complexity issues detected!';
+        list.appendChild(ok);
+        return;
+      }
+      for (const f of data.findings) {
+        const box = document.createElement('div');
+        box.className = `finding ${f.severity}`;
+        const title = document.createElement('strong');
+        title.textContent = `[${f.severity.toUpperCase()}] ${f.ruleId} — ${f.title} (line ${f.line})`;
+        const fix = document.createElement('div');
+        fix.style.cssText = 'color:#94a3b8;font-size:13px;margin-top:4px;';
+        fix.textContent = `Fix: ${f.fix}`;
+        box.appendChild(title);
+        box.appendChild(fix);
+        list.appendChild(box);
+      }
+    }
+
+    document.getElementById('scanBtn').onclick = analyzeCode;
+  </script>
+</body>
+</html>
