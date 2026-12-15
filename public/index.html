@@ -3,43 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeSentinel AI — Security &amp; Complexity Scanner</title>
+  <title>CodeSentinel AI — Security &amp; Complexity Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: dark; --bg: #080c16; --card: #111827; --border: rgba(255,255,255,0.1); --text: #f8fafc; --muted: #94a3b8; }
+    :root {
+      --bg: #0d0d0c;
+      --surface: #151513;
+      --elevated: #1c1b18;
+      --ivory: #faf9f5;
+      --muted: #b6b2a6;
+      --clay: #d97757;
+      --clay-soft: #eb9d82;
+      --ok: #34d399;
+      --warn: #f59e0b;
+      --danger: #fb7185;
+      --border: rgba(250, 249, 245, 0.12);
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #2e1065, var(--bg) 55%); color: var(--text); min-height: 100vh; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 26px 18px; display: grid; gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-    textarea { width: 100%; background: #070a12; color: #e2e8f0; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-    button { background: #7c3aed; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
-    button:hover { background: #6d28d9; }
-    .chip { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1; padding: 6px 11px; border-radius: 999px; font-size: 12px; }
-    .finding { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 4px solid #f43f5e; }
-    .finding.medium { border-left-color: #f59e0b; }
-    .finding.low { border-left-color: #38bdf8; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ivory);
+      font-family: var(--font-sans); line-height: 1.6; overflow-x: hidden;
+    }
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--clay); color: #141413; padding: 10px 14px;
+      border-radius: 8px; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+    :focus-visible { outline: 2px solid var(--clay-soft); outline-offset: 3px; }
+    .container { width: min(100% - 32px, 1140px); margin-inline: auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(13, 13, 12, 0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 4px; background: var(--clay); transform: rotate(12deg); }
+    .pill {
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--clay-soft);
+      border: 1px solid rgba(217, 119, 87, 0.35); padding: 4px 10px; border-radius: 999px;
+    }
+
+    .hero {
+      position: relative; padding: 52px 0; overflow: hidden; border-bottom: 1px solid var(--border);
+    }
+    #shield-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 78% 35%, rgba(217, 119, 87, 0.14), transparent 50%),
+        linear-gradient(180deg, rgba(13, 13, 12, 0.2), rgba(13, 13, 12, 0.94));
+    }
+    .hero-inner { position: relative; z-index: 2; }
+    .kicker {
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--clay-soft);
+      text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px;
+    }
+    h1 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(2.3rem, 4.6vw, 3.8rem); line-height: 1.05; margin: 0 0 12px;
+    }
+    h1 em { font-style: italic; color: var(--clay-soft); }
+    .subtitle { color: var(--muted); max-width: 60ch; margin: 0; }
+
+    .workspace { padding: 36px 0 64px; display: grid; gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px;
+    }
+    label {
+      display: block; font-family: var(--font-mono); font-size: 0.74rem;
+      color: var(--clay-soft); margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%; background: #0d0d0c; color: var(--ivory);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+    .btn-primary {
+      min-height: 44px; padding: 10px 22px; border-radius: 999px; border: 0;
+      background: var(--clay); color: #141413; font-family: inherit; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--clay-soft); }
+    .chip {
+      min-height: 40px; padding: 8px 14px; border-radius: 999px;
+      background: rgba(250, 249, 245, 0.06); border: 1px solid var(--border);
+      color: var(--muted); font-family: inherit; font-size: 0.86rem; cursor: pointer;
+    }
+    .chip:hover { color: var(--ivory); border-color: rgba(217, 119, 87, 0.5); }
+
+    .score-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+    .score-head h2 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 2rem; }
+    .findings-list { display: grid; gap: 10px; }
+    .finding {
+      background: var(--elevated); border: 1px solid var(--border);
+      border-left: 4px solid var(--danger); border-radius: 12px; padding: 14px 16px;
+    }
+    .finding.medium { border-left-color: var(--warn); }
+    .finding.low { border-left-color: var(--clay-soft); }
+    .finding-fix { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <h1 style="margin:0 0 6px;">CodeSentinel AI</h1>
-      <p style="margin:0;color:var(--muted);">Audit JavaScript, TypeScript, or Python code for security leaks, injection sinks, and complexity hotspots.</p>
+  <a class="skip-link" href="#main-content">Skip to security analyzer</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="brand-dot" aria-hidden="true"></span><span>CodeSentinel AI</span></div>
+      <span class="pill" id="sceneStatus">3D Security Lattice</span>
     </div>
-    <div class="card">
-      <textarea id="code" rows="9"></textarea>
-      <div class="row">
-        <button id="scanBtn">Analyze Code</button>
-        <button id="sampleVulnBtn" type="button" class="chip">Load Vulnerable Sample</button>
-        <button id="sampleCleanBtn" type="button" class="chip">Load Clean Sample</button>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="shield-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="kicker">Static Security &amp; Complexity Engine</p>
+        <h1 id="hero-title">Catch secret leaks, injection sinks, and <em>complexity</em> spikes before merge.</h1>
+        <p class="subtitle">
+          Audit JavaScript, TypeScript, or Python snippets instantaneously with actionable remediation
+          guidance and a live code-health score.
+        </p>
       </div>
-    </div>
-    <div class="card" id="out" style="display:none;">
-      <h2 id="score" style="margin-top:0;"></h2>
-      <div id="findings"></div>
-    </div>
-  </div>
-  <script>
+    </section>
+
+    <section class="container workspace" aria-label="Code scanner workspace">
+      <div class="card">
+        <label for="code">SOURCE CODE SNIPPET</label>
+        <textarea id="code" rows="9"></textarea>
+        <div class="row">
+          <button id="scanBtn" class="btn-primary" type="button">Analyze Code</button>
+          <button id="sampleVulnBtn" type="button" class="chip">Load Vulnerable Sample</button>
+          <button id="sampleCleanBtn" type="button" class="chip">Load Clean Sample</button>
+        </div>
+      </div>
+
+      <div class="card" id="out" style="display:none;" aria-live="polite">
+        <div class="score-head">
+          <h2 id="score"></h2>
+          <span class="pill">SAST Report</span>
+        </div>
+        <div id="findings" class="findings-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    async function initShieldScene() {
+      const canvas = document.getElementById('shield-canvas');
+      const statusEl = document.getElementById('sceneStatus');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        const THREE = await import(THREE_CDN);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+        camera.position.set(0, 0, 5.5);
+
+        const mesh = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.5, 2),
+          new THREE.MeshBasicMaterial({ color: 0xd97757, wireframe: true, transparent: true, opacity: 0.34 })
+        );
+        mesh.position.set(1.8, 0, 0);
+        scene.add(mesh);
+
+        const resize = () => {
+          const w = canvas.clientWidth || window.innerWidth;
+          const h = canvas.clientHeight || 300;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        if (statusEl) statusEl.textContent = reduced ? 'Reduced Motion' : '60fps 3D Shield';
+
+        const tick = () => {
+          if (!reduced) {
+            mesh.rotation.y += 0.0028;
+            mesh.rotation.x += 0.0014;
+          }
+          renderer.render(scene, camera);
+          if (!reduced) requestAnimationFrame(tick);
+        };
+        tick();
+      } catch {
+        if (statusEl) statusEl.textContent = 'Scanner Ready';
+      }
+    }
+
     const vulnSample = [
       'const apiKey = "sk_live_demo_1234567890abcdef";',
       'function getUser(db, id) {',
@@ -89,15 +254,16 @@
         const title = document.createElement('strong');
         title.textContent = `[${f.severity.toUpperCase()}] ${f.ruleId} — ${f.title} (line ${f.line})`;
         const fix = document.createElement('div');
-        fix.style.cssText = 'color:#94a3b8;font-size:13px;margin-top:4px;';
+        fix.className = 'finding-fix';
         fix.textContent = `Fix: ${f.fix}`;
-        box.appendChild(title);
-        box.appendChild(fix);
+        box.append(title, fix);
         list.appendChild(box);
       }
     }
 
-    document.getElementById('scanBtn').onclick = analyzeCode;
+    document.getElementById('scanBtn').addEventListener('click', analyzeCode);
+    initShieldScene();
+    analyzeCode();
   </script>
 </body>
 </html>
